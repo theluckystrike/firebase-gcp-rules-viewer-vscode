@@ -59,9 +59,6 @@
             "filenamePattern": "storage.rules"
           },
           {
-            "filenamePattern": "*.rules"
-          },
-          {
             "filenamePattern": "firebase.json"
           },
           {
