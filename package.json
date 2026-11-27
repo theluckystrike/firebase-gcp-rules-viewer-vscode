@@ -1,0 +1,329 @@
+{
+  "name": "zovo-firebase-gcp-rules-viewer",
+  "displayName": "Firebase & GCP Rules Viewer",
+  "description": "Inspect firestore.rules, storage.rules, firebase.json, cloudbuild.yaml and app.yaml offline in VS Code: security rule matrix, Cloud Build steps and audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/firebase-gcp-rules-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/firebase-gcp-rules-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/firebase-gcp-rules-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "firebase",
+    "firestore",
+    "gcp",
+    "cloudbuild",
+    "security",
+    "rules",
+    "google-cloud",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-firegcpview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-firegcpview.viewer",
+        "displayName": "Firebase & GCP Rules Viewer",
+        "selector": [
+          {
+            "filenamePattern": "firestore.rules"
+          },
+          {
+            "filenamePattern": "storage.rules"
+          },
+          {
+            "filenamePattern": "*.rules"
+          },
+          {
+            "filenamePattern": "firebase.json"
+          },
+          {
+            "filenamePattern": "cloudbuild.yaml"
+          },
+          {
+            "filenamePattern": "cloudbuild.yml"
+          },
+          {
+            "filenamePattern": "app.yaml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoFiregcpview.openWith",
+        "title": "Open in Firebase & GCP Rules Viewer",
+        "category": "Firebase & GCP Rules Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoFiregcpview.openSample",
+        "title": "Open the Sample Firestore Rules File",
+        "category": "Firebase & GCP Rules Viewer"
+      },
+      {
+        "command": "zovoFiregcpview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Firebase & GCP Rules Viewer"
+      },
+      {
+        "command": "zovoFiregcpview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Firebase & GCP Rules Viewer"
+      },
+      {
+        "command": "zovoFiregcpview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Firebase & GCP Rules Viewer"
+      },
+      {
+        "command": "zovoFiregcpview.auditFirebaseGcp",
+        "title": "Audit Firebase & GCP security (Pro, 1 free try)",
+        "category": "Firebase & GCP Rules Viewer"
+      },
+      {
+        "command": "zovoFiregcpview.diffFirebaseGcpConfigs",
+        "title": "Compare two Firebase/GCP configs (Pro, 1 free try)",
+        "category": "Firebase & GCP Rules Viewer"
+      },
+      {
+        "command": "zovoFiregcpview.exportFirebaseGcpInventory",
+        "title": "Export Firebase/GCP inventory (Pro, 1 free try)",
+        "category": "Firebase & GCP Rules Viewer"
+      },
+      {
+        "command": "zovoFiregcpview.zovoPro.auditFirebaseGcp",
+        "title": "Zovo Pro: Audit Firebase & GCP security"
+      },
+      {
+        "command": "zovoFiregcpview.zovoPro.diffFirebaseGcpConfigs",
+        "title": "Zovo Pro: Compare two Firebase/GCP configs"
+      },
+      {
+        "command": "zovoFiregcpview.zovoPro.exportFirebaseGcpInventory",
+        "title": "Zovo Pro: Export Firebase/GCP inventory"
+      },
+      {
+        "command": "zovoFiregcpview.zovoTitle.auditFirebaseGcp",
+        "title": "Zovo Pro: Audit Firebase & GCP security"
+      },
+      {
+        "command": "zovoFiregcpview.zovoTitle.diffFirebaseGcpConfigs",
+        "title": "Zovo Pro: Compare two Firebase/GCP configs"
+      },
+      {
+        "command": "zovoFiregcpview.zovoTitle.exportFirebaseGcpInventory",
+        "title": "Zovo Pro: Export Firebase/GCP inventory"
+      },
+      {
+        "command": "zovoFiregcpview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFiregcpview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFiregcpview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFiregcpview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFiregcpview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFiregcpview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoFiregcpview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoFiregcpview.zovoTitle.auditFirebaseGcp",
+          "when": "activeCustomEditorId == 'zovo-firegcpview.viewer' && config.zovoFiregcpview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoFiregcpview.zovoTitle.diffFirebaseGcpConfigs",
+          "when": "activeCustomEditorId == 'zovo-firegcpview.viewer' && config.zovoFiregcpview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoFiregcpview.zovoTitle.exportFirebaseGcpInventory",
+          "when": "activeCustomEditorId == 'zovo-firegcpview.viewer' && config.zovoFiregcpview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoFiregcpview.openWith",
+          "when": "resourceFilename =~ /^(.+\\.rules|firebase\\.json|cloudbuild\\.ya?ml|app\\.yaml)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoFiregcpview.zovoPro.auditFirebaseGcp",
+          "when": "resourceFilename =~ /^(.+\\.rules|firebase\\.json|cloudbuild\\.ya?ml|app\\.yaml)$/i && !explorerResourceIsFolder && config.zovoFiregcpview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoFiregcpview.zovoPro.diffFirebaseGcpConfigs",
+          "when": "resourceFilename =~ /^(.+\\.rules|firebase\\.json|cloudbuild\\.ya?ml|app\\.yaml)$/i && !explorerResourceIsFolder && config.zovoFiregcpview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoFiregcpview.zovoPro.exportFirebaseGcpInventory",
+          "when": "resourceFilename =~ /^(.+\\.rules|firebase\\.json|cloudbuild\\.ya?ml|app\\.yaml)$/i && !explorerResourceIsFolder && config.zovoFiregcpview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoFiregcpview.auditFirebaseGcp",
+          "when": "config.zovoFiregcpview.showProTools"
+        },
+        {
+          "command": "zovoFiregcpview.diffFirebaseGcpConfigs",
+          "when": "config.zovoFiregcpview.showProTools"
+        },
+        {
+          "command": "zovoFiregcpview.exportFirebaseGcpInventory",
+          "when": "config.zovoFiregcpview.showProTools"
+        },
+        {
+          "command": "zovoFiregcpview.zovoPro.auditFirebaseGcp",
+          "when": "false"
+        },
+        {
+          "command": "zovoFiregcpview.zovoPro.diffFirebaseGcpConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoFiregcpview.zovoPro.exportFirebaseGcpInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoFiregcpview.zovoTitle.auditFirebaseGcp",
+          "when": "false"
+        },
+        {
+          "command": "zovoFiregcpview.zovoTitle.diffFirebaseGcpConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoFiregcpview.zovoTitle.exportFirebaseGcpInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Firebase & GCP Rules Viewer",
+      "properties": {
+        "zovoFiregcpview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Firebase rules and GCP config files up to this size open in Firebase & GCP Rules Viewer."
+        },
+        "zovoFiregcpview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed rules, Cloud Build steps, hosting routes and security checks shown on one page."
+        },
+        "zovoFiregcpview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoFiregcpview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Firebase or GCP config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoFiregcpview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.firegcpview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoFiregcpview.start",
+        "title": "Get started with Firebase & GCP Rules Viewer",
+        "description": "Inspect firestore.rules, storage.rules, firebase.json, cloudbuild.yaml and app.yaml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Firebase rules or GCP config file",
+            "description": "Click any firestore.rules, storage.rules, firebase.json, cloudbuild.yaml or app.yaml file in the Explorer, or run Open in Firebase & GCP Rules Viewer.\n[Open the sample Firestore rules file](command:zovoFiregcpview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A firestore.rules file open in the viewer showing match paths, allow rules and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoFiregcpview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /public_posts/{postId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /staging_debug/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
